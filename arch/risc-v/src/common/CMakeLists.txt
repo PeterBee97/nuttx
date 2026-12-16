@@ -22,8 +22,11 @@
 
 set(SRCS)
 
-list(APPEND SRCS riscv_exception_common.S riscv_vectors.S)
-list(APPEND SRCS riscv_saveusercontext.S)
+list(APPEND SRCS riscv_vectors.S)
+if(NOT CONFIG_ARCH_CHIP_A733_E902)
+  list(APPEND SRCS riscv_exception_common.S)
+  list(APPEND SRCS riscv_saveusercontext.S)
+endif()
 list(APPEND SRCS riscv_allocateheap.c riscv_cpuidlestack.c)
 list(APPEND SRCS riscv_cpuinfo.c riscv_createstack.c riscv_doirq.c
      riscv_exception.c)
@@ -86,7 +89,7 @@ if(CONFIG_STACK_COLORATION)
   list(APPEND SRCS riscv_checkstack.c)
 endif()
 
-if(CONFIG_ARCH_HAVE_VFORK OR CONFIG_ARCH_HAVE_FORK)
+if((CONFIG_ARCH_HAVE_VFORK OR CONFIG_ARCH_HAVE_FORK) AND NOT CONFIG_ARCH_CHIP_A733_E902)
   list(APPEND SRCS fork.S riscv_fork.c)
 endif()
 

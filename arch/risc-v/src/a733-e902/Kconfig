@@ -1,0 +1,22 @@
+#
+# For a description of the syntax of this configuration file,
+# see the file kconfig-language.txt in the NuttX tools repository.
+#
+
+config A733_E902_TIMER_FREQ
+	int "E902 CLINT input frequency"
+	default 26000000
+	depends on ARCH_CHIP_A733_E902
+	---help---
+		The A733 dcxo input is 26 MHz.  The PRCM gate is historically
+		named riscv-24m; its name does not specify the actual counter
+		frequency.
+
+config A733_E902_IPC
+	bool "E902 direct NuttX shared SRAM IPC"
+	default n
+	depends on ARCH_CHIP_A733_E902
+	select OPENAMP
+	---help---
+		Use message box channel 0 and the SRAM tail at 0x4002f000.
+		Channel 1 remains the interrupt driven NSH console.

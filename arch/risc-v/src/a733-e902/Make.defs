@@ -1,0 +1,33 @@
+############################################################################
+# arch/risc-v/src/a733-e902/Make.defs
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.  The
+# ASF licenses this file to you under the Apache License, Version 2.0 (the
+# "License"); you may not use this file except in compliance with the
+# License.  You may obtain a copy of the License at
+#
+#   http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+# WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  See the
+# License for the specific language governing permissions and limitations
+# under the License.
+#
+############################################################################
+
+include common/Make.defs
+
+# Specify our HEAD assembly file.  This will be linked as
+# the first object file, so it will appear at address 0
+
+HEAD_ASRC = e902_head.S
+
+CMN_ASRCS := $(filter-out riscv_exception_common.S riscv_saveusercontext.S fork.S,$(CMN_ASRCS))
+CMN_CSRCS := $(filter-out riscv_fork.c,$(CMN_CSRCS))
+CHIP_ASRCS = e902_context.S
+CHIP_CSRCS = e902_platform.c e902_console.c
