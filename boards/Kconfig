@@ -2811,6 +2811,14 @@ config ARCH_BOARD_ORANGEPI_5_PRO
 		This option selects support for NuttX on the Orange Pi 5 Pro
 		based on Rockchip RK3588S SoC with ARM Cortex-A76/Cortex-A55.
 
+config ARCH_BOARD_ROCK5C_AMP
+	bool "Radxa ROCK 5C A55 AMP"
+	depends on ARCH_CHIP_RK3588
+	select ROCK5C_AMP
+	---help---
+		This option selects support for NuttX on the Radxa ROCK 5C
+		RK3588S A55 core running as a Linux AMP peer.
+
 config ARCH_BOARD_NANOPI_M4
 	bool "FriendlyElec NanoPi M4"
 	depends on ARCH_CHIP_RK3399
@@ -4286,6 +4294,7 @@ config ARCH_BOARD
 	default "pinephone"                    if ARCH_BOARD_PINEPHONE
 	default "pinephonepro"                 if ARCH_BOARD_PINEPHONE_PRO
 	default "orangepi-5-pro"               if ARCH_BOARD_ORANGEPI_5_PRO
+	default "rock5c-amp"                   if ARCH_BOARD_ROCK5C_AMP
 	default "pocketbeagle2"                if ARCH_BOARD_POCKETBEAGLE2
 	default "beagleplay"                   if ARCH_BOARD_BEAGLEPLAY
 	default "nanopi_m4"                    if ARCH_BOARD_NANOPI_M4
@@ -4557,6 +4566,9 @@ source "boards/arm64/rk3399/pinephonepro/Kconfig"
 endif
 if ARCH_BOARD_ORANGEPI_5_PRO
 source "boards/arm64/rk3588/orangepi-5-pro/Kconfig"
+endif
+if ARCH_BOARD_ROCK5C_AMP
+source "boards/arm64/rk3588/rock5c-amp/Kconfig"
 endif
 if ARCH_BOARD_POCKETBEAGLE2
 source "boards/arm64/am62x/pocketbeagle2/Kconfig"

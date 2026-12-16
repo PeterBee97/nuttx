@@ -1,0 +1,2 @@
+#include "../cxx/defconfig"
+CONFIG_EXAMPLES_ERPC_DEMO=y

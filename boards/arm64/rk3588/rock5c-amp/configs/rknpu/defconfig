@@ -1,0 +1,3 @@
+#include "../erpc/defconfig"
+CONFIG_ROCK5C_RKNPU=y
+CONFIG_EXAMPLES_RKNPU_DEMO=y

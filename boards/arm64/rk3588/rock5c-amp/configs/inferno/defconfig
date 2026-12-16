@@ -1,0 +1,3 @@
+#include "../nex/defconfig"
+# CONFIG_EXAMPLES_NEX_DEMO is not set
+CONFIG_EXAMPLES_INFERNO_DEMO=y
