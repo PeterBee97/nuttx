@@ -4,4 +4,51 @@
 #
 
 if ARCH_CHIP_RK3588
+
+config ROCK5C_AMP
+	bool "ROCK 5C A55 AMP"
+	default n
+	select ARCH_CORTEX_A55
+	select ARMV8A_HAVE_GICv3
+	select ARCH_USE_MMU
+	select ARCH_HAVE_IRQPRIO
+	select ARCH_HAVE_IRQTRIGGER
+	select ARCH_HAVE_LOWPUTC
+	select RAM_UART
+	select BOARDCTL
+	select ARCH_HAVE_POWEROFF
+	select BOARDCTL_POWEROFF
+	---help---
+		Run one Linux-excluded A55 (MPIDR 0x300) in reserved DRAM.
+		Linux owns the global GIC distributor and physical UART.
+
+config ROCK5C_NEX_L1
+	bool "ROCK 5C OpenAMP/Nex shared-media experiment"
+	default n
+	depends on ROCK5C_AMP
+	select OPENAMP
+	---help---
+		Use reserved shared RAM at 0x71e10000 and dedicated SPI500/501.
+		Linux remains responsible for the global interrupt controller.
+
+config ROCK5C_ERPC
+	bool "ROCK 5C typed eRPC experiment"
+	default n
+	depends on ROCK5C_NEX_L1
+	select HAVE_CXX
+	---help---
+		Use the official eRPC codec and generated clients/services over
+		exclusive RPMsg endpoints on the existing AMP executor.
+		This profile negotiates 512-byte RPMsg control buffers.
+
+config ROCK5C_RKNPU
+	bool "ROCK 5C RKNPU core 0 AIE lower half"
+	default n
+	depends on ROCK5C_ERPC
+	select AI_ENGINE
+	---help---
+		Linux retains model preparation, DMA/IOMMU mappings and the power
+		lease.  NuttX directly programs NPU core 0 and handles INTID142.
+		Only validated imported RK3588 task plans are accepted.
+
 endif # ARCH_CHIP_RK3588

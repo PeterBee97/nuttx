@@ -22,10 +22,15 @@
 
 include common/Make.defs
 
-# C Source Files specific to SoC
+ifeq ($(CONFIG_ROCK5C_AMP),y)
+  CMN_CSRCS := $(filter-out arm64_gicv3.c,$(CMN_CSRCS))
+  CHIP_CSRCS = amp_boot.c amp_serial.c amp_gicv3.c
+else
+  # C Source Files specific to SoC
 
-CHIP_CSRCS = rk3588_boot.c rk3588_serial.c
+  CHIP_CSRCS = rk3588_boot.c rk3588_serial.c
 
-ifeq ($(CONFIG_ARCH_EARLY_PRINT),y)
-CHIP_ASRCS = rk3588_lowputc.S
+  ifeq ($(CONFIG_ARCH_EARLY_PRINT),y)
+  CHIP_ASRCS = rk3588_lowputc.S
+  endif
 endif

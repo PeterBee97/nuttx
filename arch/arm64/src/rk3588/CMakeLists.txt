@@ -20,10 +20,14 @@
 #
 # ##############################################################################
 
-set(SRCS rk3588_boot.c rk3588_serial.c)
+if(CONFIG_ROCK5C_AMP)
+  set(SRCS amp_boot.c amp_serial.c amp_gicv3.c)
+else()
+  set(SRCS rk3588_boot.c rk3588_serial.c)
 
-if(CONFIG_ARCH_EARLY_PRINT)
-  list(APPEND SRCS rk3588_lowputc.S)
+  if(CONFIG_ARCH_EARLY_PRINT)
+    list(APPEND SRCS rk3588_lowputc.S)
+  endif()
 endif()
 
 target_sources(arch PRIVATE ${SRCS})

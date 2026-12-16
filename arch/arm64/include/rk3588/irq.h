@@ -35,7 +35,16 @@
  * upstream RK3588 device tree.  SPI 400 has GIC interrupt ID 432.
  */
 
-#define NR_IRQS 512
+#ifdef CONFIG_ROCK5C_AMP
+#  ifdef CONFIG_ROCK5C_NEX_L1
+#    define NR_IRQS 502
+#  else
+#    define NR_IRQS 32
+#  endif
+#  define MPID_TO_CORE(mpid) (0)
+#else
+#  define NR_IRQS 512
+#endif
 
 /* GIC interrupt IDs are the device-tree SPI number plus 32. */
 

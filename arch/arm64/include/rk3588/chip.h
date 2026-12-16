@@ -59,7 +59,16 @@
 
 /* Address at which U-Boot enters NuttX after Image relocation. */
 
-#define CONFIG_LOAD_BASE          CONFIG_RAM_START
+#ifdef CONFIG_ROCK5C_AMP
+#  define CONFIG_LOAD_BASE        (CONFIG_RAM_START + 0x00800000)
+#  define AMP_SHARED_BASE         0x71e00000
+#  define AMP_SHARED_SIZE         0x00200000
+#  define AMP_MAGIC               0x5235434e
+#  define AMP_RX_INTID            500
+#  define AMP_TX_INTID            501
+#else
+#  define CONFIG_LOAD_BASE        CONFIG_RAM_START
+#endif
 
 #define MPID_TO_CLUSTER_ID(mpid)  ((mpid) & ~0xff)
 
@@ -69,10 +78,18 @@
 
 #ifdef __ASSEMBLY__
 
+#ifdef CONFIG_ROCK5C_AMP
+.macro  get_cpu_id xreg0
+  mrs    \xreg0, mpidr_el1
+  and    \xreg0, \xreg0, #0xffffff
+  sub    \xreg0, \xreg0, #0x300
+.endm
+#else
 .macro  get_cpu_id xreg0
   mrs    \xreg0, mpidr_el1
   ubfx   \xreg0, \xreg0, #0, #8
 .endm
+#endif
 
 #endif /* __ASSEMBLY__ */
 
