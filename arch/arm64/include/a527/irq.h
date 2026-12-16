@@ -33,10 +33,24 @@
 
 /* Total number of interrupts */
 
-#define NR_IRQS            220
+#ifdef CONFIG_A733_AMP
+#  ifdef CONFIG_A733_NEX_L1
+#    define NR_IRQS       288
+#  elif defined(CONFIG_A733_VIP9000)
+#    define NR_IRQS       98
+#  else
+#    define NR_IRQS       32
+#  endif
+#else
+#  define NR_IRQS           220
+#endif
 
 /* Map CPU MPID to Core ID */
 
-#define MPID_TO_CORE(mpid) (((mpid) >> MPIDR_AFF0_SHIFT) & MPIDR_AFFLVL_MASK)
+#ifdef CONFIG_A733_AMP
+#  define MPID_TO_CORE(mpid) (0)
+#else
+#  define MPID_TO_CORE(mpid) (((mpid) >> MPIDR_AFF0_SHIFT) & MPIDR_AFFLVL_MASK)
+#endif
 
 #endif /* __ARCH_ARM64_INCLUDE_A527_IRQ_H */

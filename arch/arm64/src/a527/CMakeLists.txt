@@ -19,15 +19,20 @@
 # the License.
 #
 # ##############################################################################
-set(SRCS a527_boot.c a527_serial.c)
 
-if(CONFIG_ARCH_EARLY_PRINT)
-  list(APPEND SRCS a527_lowputc.S)
-endif()
-if(CONFIG_ARCH_USE_TEXT_HEAP)
-  list(APPEND SRCS a527_textheap.c)
-endif()
-if(CONFIG_PM)
-  list(APPEND SRCS a527_initialize.c)
+if(CONFIG_A733_AMP)
+  set(SRCS amp_boot.c amp_serial.c amp_gicv3.c)
+else()
+  set(SRCS a527_boot.c a527_serial.c)
+
+  if(CONFIG_ARCH_EARLY_PRINT)
+    list(APPEND SRCS a527_lowputc.S)
+  endif()
+  if(CONFIG_ARCH_USE_TEXT_HEAP)
+    list(APPEND SRCS a527_textheap.c)
+  endif()
+  if(CONFIG_PM)
+    list(APPEND SRCS a527_initialize.c)
+  endif()
 endif()
 target_sources(arch PRIVATE ${SRCS})

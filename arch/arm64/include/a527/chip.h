@@ -55,7 +55,12 @@
 
 /* Bootloader loads NuttX at this address */
 
-#define CONFIG_LOAD_BASE           0x40800000
+#ifdef CONFIG_A733_AMP
+#  define CONFIG_LOAD_BASE         (CONFIG_RAM_START + 0x00800000)
+#  define AMP_SHARED_BASE          (CONFIG_RAM_START + 0x07e00000)
+#else
+#  define CONFIG_LOAD_BASE         0x40800000
+#endif
 
 /* GIC Cluster Mapping */
 
@@ -67,10 +72,18 @@
 
 #ifdef __ASSEMBLY__
 
+#ifdef CONFIG_A733_AMP
+.macro  get_cpu_id xreg0
+  mrs    \xreg0, mpidr_el1
+  and    \xreg0, \xreg0, #0xffffff
+  sub    \xreg0, \xreg0, #0x500
+.endm
+#else
 .macro  get_cpu_id xreg0
   mrs    \xreg0, mpidr_el1
   ubfx   \xreg0, \xreg0, #0, #8
 .endm
+#endif
 
 #endif /* __ASSEMBLY__ */
 

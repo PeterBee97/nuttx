@@ -22,17 +22,22 @@
 
 include common/Make.defs
 
-# C Source Files specific to SoC
-CHIP_CSRCS  = a527_boot.c a527_serial.c
+ifeq ($(CONFIG_A733_AMP),y)
+  CMN_CSRCS := $(filter-out arm64_gicv3.c,$(CMN_CSRCS))
+  CHIP_CSRCS = amp_boot.c amp_serial.c amp_gicv3.c
+else
+  # C Source Files specific to SoC
+  CHIP_CSRCS  = a527_boot.c a527_serial.c
 
-ifeq ($(CONFIG_ARCH_EARLY_PRINT),y)
-CHIP_ASRCS  = a527_lowputc.S
-endif
+  ifeq ($(CONFIG_ARCH_EARLY_PRINT),y)
+  CHIP_ASRCS  = a527_lowputc.S
+  endif
 
-ifeq ($(CONFIG_ARCH_USE_TEXT_HEAP),y)
-CHIP_CSRCS += a527_textheap.c
-endif
+  ifeq ($(CONFIG_ARCH_USE_TEXT_HEAP),y)
+  CHIP_CSRCS += a527_textheap.c
+  endif
 
-ifeq ($(CONFIG_PM),y)
-CHIP_CSRCS += a527_initialize.c
+  ifeq ($(CONFIG_PM),y)
+  CHIP_CSRCS += a527_initialize.c
+  endif
 endif

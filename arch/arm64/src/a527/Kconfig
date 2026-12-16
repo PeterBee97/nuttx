@@ -1,0 +1,63 @@
+#
+# For a description of the syntax of this configuration file,
+# see the file kconfig-language.txt in the NuttX tools repository.
+#
+
+config A733_AMP
+	bool "A733 CPU5 NuttX AMP"
+	default n
+	select ARCH_CORTEX_A55
+	select ARMV8A_HAVE_GICv3
+	select ARCH_USE_MMU
+	select ARCH_HAVE_IRQPRIO
+	select ARCH_HAVE_IRQTRIGGER
+	select ARCH_HAVE_LOWPUTC
+	select RAM_UART
+
+config A733_VIP9000
+	bool "A733 VIP9000 AIE with AMP power lease"
+	default n
+	depends on A733_AMP
+	select AI_ENGINE
+	select CRYPTO
+	---help---
+		Own the NPU MMU, reset sequence, command engine and completion IRQ.
+		Model buffers are prepared offline by the original vendor SDK.
+		The Linux AMP platform driver owns the shared SoC power resources.
+		Reserve the final 30 MiB before the RAM console as uncached DMA.
+
+config A733_NEX_L1
+	bool "A733 L1 OpenAMP shared-media product reference"
+	default n
+	depends on A733_AMP
+	select OPENAMP
+	---help---
+		Use INTID286/287 and the unused RAM-console tail.
+		OpenAMP executes in the calling app; no transport worker.
+
+config A733_E902_IPC
+	bool "A55/E902 direct NuttX shared SRAM IPC"
+	default n
+	depends on A733_AMP
+	select OPENAMP
+	---help---
+		Use message box INTID32 and the E902 SRAM tail at 0x6f000.
+		The calling application is the executor.
+
+config A733_VIP9000_LLM
+	bool "A733 fixed TinyStories NPU model profile"
+	default n
+	depends on A733_VIP9000
+	---help---
+		Admit only the verified 260K compiled package and fixed DMA layout.
+		Use the existing power lease, calling task and completion interrupt.
+
+config A733_REMOTEPROC
+	bool "A733 NuttX CPU-only remoteproc shutdown"
+	depends on A733_AMP
+	select BOARDCTL
+	select ARCH_HAVE_POWEROFF
+	select BOARDCTL_POWEROFF
+	---help---
+		Use the existing NSH poweroff command to execute PSCI CPU_OFF.
+		Only the NuttX A55 is stopped; Linux and the board stay powered.
