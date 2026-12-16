@@ -1,0 +1,13 @@
+#ifndef A7A_E902_BOARD_H
+#define A7A_E902_BOARD_H
+#define LED_HEAPALLOCATE 0
+#define LED_IRQSENABLED 0
+#define LED_INIRQ 0
+#define LED_SIGNAL 0
+#define LED_ASSERTION 0
+#define LED_PANIC 0
+#define LED_STARTED 0
+#define LED_STACKCREATED 0
+#define LED_IDLE 0
+#define BOARD_CLOCK_FREQUENCY 200000000
+#endif

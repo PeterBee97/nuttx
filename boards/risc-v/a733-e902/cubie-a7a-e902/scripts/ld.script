@@ -1,0 +1,46 @@
+OUTPUT_ARCH(riscv)
+ENTRY(__start)
+MEMORY
+{
+  ram (rwx) : ORIGIN = 0x40004000, LENGTH = 172K
+}
+SECTIONS
+{
+  .text : {
+    _stext = .;
+    KEEP(*(.start))
+    *(.text .text.*)
+    _etext = .;
+  } >ram
+  .rodata : {
+    _srodata = .;
+    *(.rodata .rodata.*)
+    . = ALIGN(8);
+    __start_nex_topic_defs = .;
+    KEEP(*(nex_topic_defs))
+    __stop_nex_topic_defs = .;
+    _erodata = .;
+  } >ram
+  .data : {
+    . = ALIGN(16);
+    _sdata = .;
+    __global_pointer$ = . + 0x800;
+    *(.data .data.* .sdata .sdata.*)
+    . = ALIGN(16);
+    _edata = .;
+  } >ram
+  .bss (NOLOAD) : {
+    _sbss = .;
+    *(nex_topic_bss)
+    . = ALIGN(8);
+    __start_nex_shm = .;
+    *(nex_shm)
+    __stop_nex_shm = .;
+
+    *(.bss .bss.* .sbss .sbss.* COMMON)
+    . = ALIGN(16);
+    _ebss = .;
+  } >ram
+  _end = .;
+  /DISCARD/ : { *(.eh_frame) *(.comment) }
+}

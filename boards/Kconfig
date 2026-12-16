@@ -2868,6 +2868,21 @@ config ARCH_BOARD_AVAOTA_A1
 		This option selects support for NuttX on PINE64 Yuzuki Avaota-A1
 		based on Allwinner A527 SoC with ARM Cortex-A55.
 
+config ARCH_BOARD_CUBIE_A7A_AMP
+	bool "Cubie A7A/A7Z A55 AMP"
+	depends on ARCH_CHIP_SUNXI_A527
+	select A733_AMP
+	---help---
+		This option selects support for NuttX on the Cubie A7A/A7Z
+		Allwinner A733 A55 core running as a Linux AMP peer.
+
+config ARCH_BOARD_CUBIE_A7A_E902
+	bool "Cubie A7A/A7Z E902 MCU"
+	depends on ARCH_CHIP_A733_E902
+	---help---
+		This option selects support for NuttX on the Cubie A7A/A7Z
+		Allwinner A733 E902 RISC-V coprocessor.
+
 config ARCH_BOARD_ZCU111
 	bool "XilinX ZCU111 development board"
 	depends on ARCH_CHIP_ZYNQ_MPSOC
@@ -4089,6 +4104,7 @@ config ARCH_BOARD
 	default "gd32vw553k-start"             if ARCH_BOARD_GD32VW553K_START
 	default "gd32vw553-hmq"                if ARCH_BOARD_GD32VW553_HMQ
 	default "hifive1-revb"                 if ARCH_BOARD_HIFIVE1_REVB
+	default "cubie-a7a-e902"               if ARCH_BOARD_CUBIE_A7A_E902
 	default "hymini-stm32v"                if ARCH_BOARD_HYMINI_STM32V
 	default "imxrt1020-evk"                if ARCH_BOARD_IMXRT1020_EVK
 	default "imxrt1050-evk"                if ARCH_BOARD_IMXRT1050_EVK
@@ -4295,6 +4311,7 @@ config ARCH_BOARD
 	default "imx93-evk"                    if ARCH_BOARD_IMX93_EVK
 	default "imx95-a55-evk"                if ARCH_BOARD_IMX95_A55_EVK
 	default "avaota-a1"                    if ARCH_BOARD_AVAOTA_A1
+	default "cubie-a7a-amp"                if ARCH_BOARD_CUBIE_A7A_AMP
 	default "zcu111"                       if ARCH_BOARD_ZCU111
 	default "sama5d2-xult"                 if ARCH_BOARD_SAMA5D2_XULT
 	default "giant-board"                  if ARCH_BOARD_GIANT_BOARD
@@ -4581,6 +4598,12 @@ source "boards/arm64/imx9/imx95-a55-evk/Kconfig"
 endif
 if ARCH_BOARD_AVAOTA_A1
 source "boards/arm64/a527/avaota-a1/Kconfig"
+endif
+if ARCH_BOARD_CUBIE_A7A_AMP
+source "boards/arm64/a527/cubie-a7a-amp/Kconfig"
+endif
+if ARCH_BOARD_CUBIE_A7A_E902
+source "boards/risc-v/a733-e902/cubie-a7a-e902/Kconfig"
 endif
 if ARCH_BOARD_ZCU111
 source "boards/arm64/zynq-mpsoc/zcu111/Kconfig"
